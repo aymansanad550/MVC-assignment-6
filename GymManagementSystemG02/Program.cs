@@ -44,6 +44,9 @@ namespace GymManagementSystemG02
             builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
             builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 
+            // The generic repository itself: any IGenericRepository<TEntity> resolves to GenericRepository<TEntity>
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+
             // Services
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();

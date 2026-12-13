@@ -23,6 +23,13 @@ namespace GymManagementSystemG02.Repositories.Classes
         public virtual async Task<TEntity?> GetByIdAsync(int id, CancellationToken ct = default)
             => await Set.FindAsync(new object[] { id }, ct);
 
+        // tracking = false for screens that only read; true when the entity is about to be updated and saved
+        public virtual async Task<TEntity?> FirstOrDefaultAsync(Expression<Func<TEntity, bool>> predicate, bool tracking = false, CancellationToken ct = default)
+        {
+            var query = tracking ? Set : Set.AsNoTracking();
+            return await query.FirstOrDefaultAsync(predicate, ct);
+        }
+
         public virtual async Task<int> AddAsync(TEntity entity, CancellationToken ct = default)
         {
             await Set.AddAsync(entity, ct);
@@ -34,6 +41,10 @@ namespace GymManagementSystemG02.Repositories.Classes
             Set.Update(entity);
             return await DbContext.SaveChangesAsync(ct);
         }
+
+        // Save only: for an entity that is already tracked and was changed in place
+        public virtual async Task<int> UpdateAsync(CancellationToken ct = default)
+            => await DbContext.SaveChangesAsync(ct);
 
         public virtual async Task<int> DeleteAsync(TEntity entity, CancellationToken ct = default)
         {

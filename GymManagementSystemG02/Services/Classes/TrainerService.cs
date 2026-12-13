@@ -65,7 +65,8 @@ namespace GymManagementSystemG02.Services.Classes
 
         public async Task<bool> UpdateTrainerAsync(int id, TrainerToUpdateViewModel model, CancellationToken ct = default)
         {
-            var trainer = await _trainerRepository.GetByIdAsync(id, ct);
+            // tracking: true, because this entity is about to be updated and saved
+            var trainer = await _trainerRepository.FirstOrDefaultAsync(T => T.Id == id, tracking: true, ct);
 
             if (trainer is null)
                 return false;
@@ -82,7 +83,7 @@ namespace GymManagementSystemG02.Services.Classes
 
         public async Task<bool> RemoveTrainerAsync(int id, CancellationToken ct = default)
         {
-            var trainer = await _trainerRepository.GetByIdAsync(id, ct);
+            var trainer = await _trainerRepository.FirstOrDefaultAsync(T => T.Id == id, tracking: true, ct);
 
             if (trainer is null)
                 return false;
