@@ -1,0 +1,91 @@
+@model MemberToUpdateViewModel
+@{
+    ViewData["Title"] = "Edit member";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Edit member</h1>
+        <p class="page-sub">Update contact details for <strong>@Model.Name</strong>. The name can't be changed.</p>
+    </div>
+</div>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data" class="card-r form-card">
+    <input type="hidden" asp-for="Name" />
+    <input type="hidden" asp-for="Photo" />
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Contact</h2>
+        <p class="form-section-hint">Email and phone must be unique.</p>
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="Email"></label>
+                <input asp-for="Email" class="input-r" />
+                <span asp-validation-for="Email" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Phone"></label>
+                <input asp-for="Phone" class="input-r" />
+                <span asp-validation-for="Phone" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Address</h2>
+        <p class="form-section-hint">Letters, numbers and spaces only.</p>
+        <div class="form-grid three">
+            <div class="field">
+                <label asp-for="BuildingNumber"></label>
+                <input asp-for="BuildingNumber" class="input-r" min="1" max="9000" />
+                <span asp-validation-for="BuildingNumber" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Street"></label>
+                <input asp-for="Street" class="input-r" placeholder="e.g. El Nasr Street" />
+                <span asp-validation-for="Street" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Country"></label>
+                <input asp-for="Country" class="input-r" />
+                <span asp-validation-for="Country" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="City"></label>
+                <input asp-for="City" class="input-r" />
+                <span asp-validation-for="City" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Photo</h2>
+        <p class="form-section-hint">Leave it empty to keep the current photo. JPG or PNG, up to 5 MB.</p>
+        <div class="form-grid">
+            <div class="field">
+                <label>Current photo</label>
+                <div class="person">
+                    <img class="avatar avatar-lg"
+                         src="@(string.IsNullOrEmpty(Model.Photo) ? Url.Content("~/images/default-avatar.png") : Url.Action("Picture", "Member", new { name = Model.Photo }))"
+                         alt="" />
+                    <span class="person-meta">@(string.IsNullOrEmpty(Model.Photo) ? "No photo yet" : Model.Photo)</span>
+                </div>
+            </div>
+            <div class="field">
+                <label asp-for="PhotoFile"></label>
+                <input asp-for="PhotoFile" type="file" accept="image/*" class="input-r" />
+                <span asp-validation-for="PhotoFile" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save changes</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

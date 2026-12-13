@@ -1,0 +1,51 @@
+@model CreateMembershipViewModel
+@{
+    ViewData["Title"] = "New membership";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">New membership</h1>
+        <p class="page-sub">Put a member on a plan. The end date is calculated from the plan's duration.</p>
+    </div>
+</div>
+
+<form asp-action="Create" method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Membership details</h2>
+        <p class="form-section-hint">Only members without a current membership, and only active plans, are listed.</p>
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="MemberId">Member</label>
+                <select asp-for="MemberId" asp-items="ViewBag.Members" class="input-r">
+                    <option value="0">Choose a member</option>
+                </select>
+                <span asp-validation-for="MemberId" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="PlanId">Plan</label>
+                <select asp-for="PlanId" asp-items="ViewBag.Plans" class="input-r">
+                    <option value="0">Choose a plan</option>
+                </select>
+                <span asp-validation-for="PlanId" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="StartDate"></label>
+                <input asp-for="StartDate" type="date" class="input-r" />
+                <span class="form-section-hint">Today or later. A future date makes it "Upcoming".</span>
+                <span asp-validation-for="StartDate" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Create membership</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

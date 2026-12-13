@@ -1,0 +1,51 @@
+@model UpdateSessionViewModel
+@{
+    ViewData["Title"] = "Edit session";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Edit session</h1>
+        <p class="page-sub">Only sessions that haven't started yet can be changed.</p>
+    </div>
+</div>
+
+<form asp-action="Edit" method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Session</h2>
+        <p class="form-section-hint">A trainer can't run two sessions at the same time.</p>
+        <div class="form-grid">
+            <div class="field full">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="input-r" rows="3"></textarea>
+                <span asp-validation-for="Description" class="field-error"></span>
+            </div>
+            <div class="field full">
+                <label asp-for="TrainerId"></label>
+                <select asp-for="TrainerId" asp-items="ViewBag.Trainers" class="input-r"></select>
+                <span asp-validation-for="TrainerId" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="StartDate"></label>
+                <input asp-for="StartDate" type="datetime-local" class="input-r" />
+                <span asp-validation-for="StartDate" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="EndDate"></label>
+                <input asp-for="EndDate" type="datetime-local" class="input-r" />
+                <span asp-validation-for="EndDate" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Details" asp-route-id="@ViewContext.RouteData.Values["id"]">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save changes</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

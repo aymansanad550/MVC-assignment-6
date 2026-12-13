@@ -1,0 +1,68 @@
+@model CreateSessionViewModel
+@{
+    ViewData["Title"] = "Schedule session";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Schedule session</h1>
+        <p class="page-sub">A trainer can't run two sessions at the same time.</p>
+    </div>
+</div>
+
+<form asp-action="Create" method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Session</h2>
+        <p class="form-section-hint">Describe the class and how many people can join (1 to 25).</p>
+        <div class="form-grid">
+            <div class="field full">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="input-r" rows="3" placeholder="e.g. Morning HIIT for beginners"></textarea>
+                <span asp-validation-for="Description" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="TrainerId"></label>
+                <select asp-for="TrainerId" asp-items="ViewBag.Trainers" class="input-r">
+                    <option value="0">Choose a trainer</option>
+                </select>
+                <span asp-validation-for="TrainerId" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Capacity"></label>
+                <div class="input-group-r">
+                    <input asp-for="Capacity" type="number" min="1" max="25" class="input-r" />
+                    <span class="addon">people</span>
+                </div>
+                <span asp-validation-for="Capacity" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">When</h2>
+        <p class="form-section-hint">Start must be in the future, and end after start.</p>
+        <div class="form-grid">
+            <div class="field">
+                <label asp-for="StartDate"></label>
+                <input asp-for="StartDate" type="datetime-local" class="input-r" />
+                <span asp-validation-for="StartDate" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="EndDate"></label>
+                <input asp-for="EndDate" type="datetime-local" class="input-r" />
+                <span asp-validation-for="EndDate" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Schedule</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,44 @@
+[
+    {
+        "Name": "Ahmed Samir",
+        "Email": "ahmed.samir@gym.com",
+        "Phone": "01012345678",
+        "DateOfBirth": "1988-04-12",
+        "Gender": "Male",
+        "Specialty": 1,
+        "Address": {
+            "BuildingNumber": 12,
+            "Street": "El Nasr Street",
+            "City": "Cairo",
+            "Country": "Egypt"
+        }
+    },
+    {
+        "Name": "Mona Adel",
+        "Email": "mona.adel@gym.com",
+        "Phone": "01123456789",
+        "DateOfBirth": "1992-09-03",
+        "Gender": "Female",
+        "Specialty": 2,
+        "Address": {
+            "BuildingNumber": 8,
+            "Street": "Makram Ebeid Street",
+            "City": "Cairo",
+            "Country": "Egypt"
+        }
+    },
+    {
+        "Name": "Karim Fouad",
+        "Email": "karim.fouad@gym.com",
+        "Phone": "01234567890",
+        "DateOfBirth": "1985-01-27",
+        "Gender": "Male",
+        "Specialty": 4,
+        "Address": {
+            "BuildingNumber": 21,
+            "Street": "El Geish Road",
+            "City": "Alexandria",
+            "Country": "Egypt"
+        }
+    }
+]

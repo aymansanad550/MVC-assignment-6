@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Uploaded member photos (Attachment Service writes here at runtime)
+GymManagementSystemG02/Files/

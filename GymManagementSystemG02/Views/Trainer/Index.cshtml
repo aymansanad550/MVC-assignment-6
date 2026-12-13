@@ -1,0 +1,67 @@
+@model IEnumerable<TrainerViewModel>
+@{
+    ViewData["Title"] = "Trainers";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Trainers</h1>
+        <p class="page-sub">The coaching team. Trainers run the sessions on the schedule.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-person-plus"></i> Add trainer</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card-r empty">
+        <div class="empty-icon"><i class="bi bi-person-badge"></i></div>
+        <h3>No trainers yet</h3>
+        <p>Add a trainer before you schedule sessions.</p>
+        <a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-person-plus"></i> Add trainer</a>
+    </div>
+}
+else
+{
+    <div class="card-r" style="margin-bottom:18px">
+        <div class="toolbar" style="border-bottom:0">
+            <div class="search">
+                <i class="bi bi-search"></i>
+                <input type="search" placeholder="Search by name, specialty or email" data-search="#trainers-grid" aria-label="Search trainers" />
+            </div>
+            <span class="count-pill">@Model.Count() trainers</span>
+        </div>
+    </div>
+
+    <div class="grid-cards" id="trainers-grid">
+        @foreach (var trainer in Model)
+        {
+            <div class="card-r trainer-card" data-search-item>
+                <div class="trainer-top">
+                    @* Initials avatar from a name, e.g. "Ahmed Ali" -> "AA" *@
+                    @{
+                        var parts = (trainer.Name ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                        var initials = string.Concat(parts.Take(2).Select(p => char.ToUpperInvariant(p[0])));
+                    }
+                    <span class="avatar">@initials</span>
+
+                    <div style="min-width:0">
+                        <a class="person-name" asp-action="Details" asp-route-id="@trainer.Id">@trainer.Name</a>
+                        <div style="margin-top:6px"><span class="badge-r badge-navy no-dot">@trainer.Specialties</span></div>
+                    </div>
+                </div>
+                <div class="contact-list">
+                    <div><i class="bi bi-envelope"></i><span>@trainer.Email</span></div>
+                    <div><i class="bi bi-telephone"></i><span>@trainer.Phone</span></div>
+                    <div><i class="bi bi-geo-alt"></i><span>@trainer.Address</span></div>
+                </div>
+                <div class="card-foot">
+                    <a class="btn-r btn-outline-r btn-sm-r" asp-action="Details" asp-route-id="@trainer.Id"><i class="bi bi-eye"></i> View</a>
+                    <a class="btn-r btn-outline-r btn-sm-r" asp-action="Edit" asp-route-id="@trainer.Id"><i class="bi bi-pencil"></i> Edit</a>
+                    <a class="icon-btn danger" asp-action="Delete" asp-route-id="@trainer.Id" title="Delete"><i class="bi bi-trash3"></i></a>
+                </div>
+            </div>
+        }
+    </div>
+}

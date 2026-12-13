@@ -1,0 +1,26 @@
+@model SessionViewModel
+@{
+    ViewData["Title"] = "Delete session";
+}
+
+<div class="card-r confirm-card">
+    <div class="confirm-icon"><i class="bi bi-calendar-x"></i></div>
+    <h2>Delete this session?</h2>
+    <p>It will be removed from the schedule. This can't be undone.</p>
+
+    <div class="confirm-summary">
+        <div class="date-block" style="width:60px;padding:8px 0;flex-shrink:0">
+            <div class="d" style="font-size:20px">@Model.StartDate.Day</div>
+            <div class="m">@Model.StartDate.ToString("MMM")</div>
+        </div>
+        <div style="min-width:0">
+            <div class="fw-800">@Model.Description</div>
+            <div class="muted" style="font-size:13.5px">@Model.TimeRangeDisplay · @Model.TrainerName</div>
+        </div>
+    </div>
+
+    <form asp-action="DeleteConfirmed" asp-route-id="@Model.Id" method="post" class="confirm-actions">
+        <a class="btn-r btn-outline-r" asp-action="Details" asp-route-id="@Model.Id">Keep session</a>
+        <button type="submit" class="btn-r btn-danger-r"><i class="bi bi-trash3"></i> Delete</button>
+    </form>
+</div>

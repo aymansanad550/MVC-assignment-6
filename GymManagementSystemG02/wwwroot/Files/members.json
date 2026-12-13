@@ -1,0 +1,54 @@
+[
+    {
+        "Name": "Omar Hassan",
+        "Email": "omar.hassan@example.com",
+        "Phone": "01098765432",
+        "DateOfBirth": "1998-06-15",
+        "Gender": "Male",
+        "Address": {
+            "BuildingNumber": 5,
+            "Street": "Abbas El Akkad Street",
+            "City": "Cairo",
+            "Country": "Egypt"
+        }
+    },
+    {
+        "Name": "Salma Nabil",
+        "Email": "salma.nabil@example.com",
+        "Phone": "01187654321",
+        "DateOfBirth": "2000-11-08",
+        "Gender": "Female",
+        "Address": {
+            "BuildingNumber": 33,
+            "Street": "El Merghany Street",
+            "City": "Cairo",
+            "Country": "Egypt"
+        }
+    },
+    {
+        "Name": "Youssef Magdy",
+        "Email": "youssef.magdy@example.com",
+        "Phone": "01276543210",
+        "DateOfBirth": "1995-02-20",
+        "Gender": "Male",
+        "Address": {
+            "BuildingNumber": 17,
+            "Street": "Corniche Road",
+            "City": "Alexandria",
+            "Country": "Egypt"
+        }
+    },
+    {
+        "Name": "Nour Ibrahim",
+        "Email": "nour.ibrahim@example.com",
+        "Phone": "01565432109",
+        "DateOfBirth": "1997-12-30",
+        "Gender": "Female",
+        "Address": {
+            "BuildingNumber": 2,
+            "Street": "El Thawra Street",
+            "City": "Giza",
+            "Country": "Egypt"
+        }
+    }
+]

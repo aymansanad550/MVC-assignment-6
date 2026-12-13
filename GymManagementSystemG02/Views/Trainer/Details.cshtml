@@ -1,0 +1,38 @@
+@model TrainerViewModel
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="card-r" style="margin-bottom:18px">
+    <div class="profile-head">
+        <span class="avatar avatar-lg" style="background:var(--route-navy);color:#fff;box-shadow:none">@string.Concat(Model.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0])))</span>
+        <div>
+            <h2>@Model.Name</h2>
+            <span class="badge-r badge-navy no-dot">@Model.Specialties</span>
+        </div>
+        <div class="actions">
+            <a class="btn-r btn-outline-r" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil"></i> Edit</a>
+            <a class="btn-r btn-soft-danger" asp-action="Delete" asp-route-id="@Model.Id"><i class="bi bi-trash3"></i> Delete</a>
+        </div>
+    </div>
+</div>
+
+<div class="details-layout">
+    <div class="card-r">
+        <div class="card-head"><h2>Personal info</h2></div>
+        <div class="info-grid" style="margin-top:-1px">
+            <div class="info-item"><div class="info-label">Email</div><div class="info-value">@Model.Email</div></div>
+            <div class="info-item"><div class="info-label">Phone</div><div class="info-value">@Model.Phone</div></div>
+            <div class="info-item"><div class="info-label">Gender</div><div class="info-value">@Model.Gender</div></div>
+            <div class="info-item"><div class="info-label">Date of birth</div><div class="info-value">@Model.DateOfBirth</div></div>
+            <div class="info-item" style="grid-column:1/-1;border-right:0"><div class="info-label">Address</div><div class="info-value">@Model.Address</div></div>
+        </div>
+    </div>
+
+    <div class="panel-dark">
+        <h3>Employment</h3>
+        <div class="big">@Model.Specialties</div>
+        <div class="row-kv"><span>Hired</span><span>@Model.HireDate.ToString("d MMM yyyy")</span></div>
+        <div class="row-kv"><span>Sessions</span><span><a style="color:#fff" asp-controller="Session" asp-action="Index">View schedule</a></span></div>
+    </div>
+</div>

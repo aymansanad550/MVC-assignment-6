@@ -1,0 +1,85 @@
+@model IEnumerable<SessionViewModel>
+@{
+    ViewData["Title"] = "Sessions";
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Sessions</h1>
+        <p class="page-sub">Group classes on the schedule. Only upcoming sessions can be edited, and an ongoing session can't be deleted.</p>
+    </div>
+    <div class="page-actions">
+        <a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-calendar-plus"></i> Schedule session</a>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card-r empty">
+        <div class="empty-icon"><i class="bi bi-calendar-week"></i></div>
+        <h3>Nothing on the schedule</h3>
+        <p>Schedule a session and assign a trainer to it.</p>
+        <a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-calendar-plus"></i> Schedule session</a>
+    </div>
+}
+else
+{
+    <div class="card-r" style="margin-bottom:16px">
+        <div class="toolbar" style="border-bottom:0">
+            <div class="tabs" data-tabs="#sessions-list">
+                <button type="button" class="active" data-filter="All">All <span class="muted">@Model.Count()</span></button>
+                <button type="button" data-filter="Upcoming">Upcoming <span class="muted">@Model.Count(s => s.Status == "Upcoming")</span></button>
+                <button type="button" data-filter="Ongoing">Ongoing <span class="muted">@Model.Count(s => s.Status == "Ongoing")</span></button>
+                <button type="button" data-filter="Completed">Completed <span class="muted">@Model.Count(s => s.Status == "Completed")</span></button>
+            </div>
+            <div class="search">
+                <i class="bi bi-search"></i>
+                <input type="search" placeholder="Search by trainer or description" data-search="#sessions-list" aria-label="Search sessions" />
+            </div>
+        </div>
+    </div>
+
+    <div class="session-list" id="sessions-list">
+        @foreach (var session in Model)
+        {
+            <div class="card-r session-row is-@session.Status.ToLower()" data-status="@session.Status" data-search-item>
+                <div class="date-block">
+                    <div class="d">@session.StartDate.Day</div>
+                    <div class="m">@session.StartDate.ToString("MMM")</div>
+                </div>
+                <div style="min-width:0">
+                    <h3 class="session-title"><a asp-action="Details" asp-route-id="@session.Id" style="color:inherit">@session.Description</a></h3>
+                    <div class="session-meta">
+                        <span><i class="bi bi-clock"></i>@session.TimeRangeDisplay</span>
+                        <span><i class="bi bi-person-badge"></i>@session.TrainerName</span>
+                        <span><i class="bi bi-people"></i>@session.Capacity spots</span>
+                    </div>
+                </div>
+                <div class="session-side">
+
+@{
+    
+                        var css = session.Status switch
+                        {
+                            "Ongoing" => "badge-ok",
+                            "Upcoming" => "badge-info",
+                            _ => "badge-mute"
+                        };
+                        <span class="badge-r @css">@session.Status</span>
+}
+                    <div>
+                        <a class="icon-btn" asp-action="Details" asp-route-id="@session.Id" title="View"><i class="bi bi-eye"></i></a>
+                        @if (session.Status == "Upcoming")
+                        {
+                            <a class="icon-btn" asp-action="Edit" asp-route-id="@session.Id" title="Edit"><i class="bi bi-pencil"></i></a>
+                        }
+                        @if (session.Status != "Ongoing")
+                        {
+                            <a class="icon-btn danger" asp-action="Delete" asp-route-id="@session.Id" title="Delete"><i class="bi bi-trash3"></i></a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
